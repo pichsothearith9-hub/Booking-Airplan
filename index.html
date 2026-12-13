@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Triply Air – search, compare and book flights across Asia and beyond. Seat selection, extras, digital tickets and easy booking management.">
+    <meta name="theme-color" content="#0b1b3a">
+    <title>Triply Air | Book Flights Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Battambang:wght@300;400;700&family=Siemreap&family=Hanuman:wght@400;700&family=Koulen&family=Moul&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+</head>
+<body>
+    <a class="skip-link" href="#searchPanel">Skip to flight search</a>
+
+    <div class="announce">
+        <i class="fa-solid fa-bolt"></i>
+        Seat selection, extra baggage and travel insurance now available online.
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="topbar" id="topbar">
+        <a href="#home" class="logo" aria-label="Triply Air home">
+            <i class="fa-solid fa-plane-departure"></i>
+            <span>TRIPLY<span class="gold"> AIR</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"
+            aria-controls="mainNav">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="navbar" id="mainNav" aria-label="Main">
+            <a href="#home">Home</a>
+            <a href="#searchPanel">Book Flight</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#how">How It Works</a>
+            <a href="#services">Services</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="outline-btn" id="myTicketsBtn" type="button">
+                <i class="fa-solid fa-ticket"></i> <span>My Bookings</span>
+            </button>
+            <button class="login-btn" id="loginBtn" type="button">
+                <i class="fa-solid fa-user"></i> <span id="loginBtnText">Sign In</span>
+            </button>
+        </div>
+    </header>
+    <main id="home">
+        <!-- HERO -->
+        <section class="hero">
+        </section>
+        <!-- SEARCH PANEL -->
+        <section class="search-wrapper" id="searchPanel" aria-labelledby="searchTitle">
+
+            <div class="search-heading">
+                <div>
+                    <span class="eyebrow">FLIGHT RESERVATION</span>
+                    <h2 id="searchTitle">ស្វែងរកជើងហោះហើរ <small>Search flights</small></h2>
+                </div>
+                <i class="fa-solid fa-plane search-plane" aria-hidden="true"></i>
+            </div>
+
+            <div class="trip-types" role="radiogroup" aria-label="Trip type">
+                <label><input type="radio" name="tripType" value="round" checked><span>Round Trip</span></label>
+                <label><input type="radio" name="tripType" value="oneway"><span>One Way</span></label>
+            </div>
+
+            <form class="search-grid" id="searchForm" novalidate>
+
+                <div class="field">
+                    <label for="fromCity"><i class="fa-solid fa-plane-departure"></i> From</label>
+                    <select id="fromCity"></select>
+                </div>
+
+                <button type="button" class="swap-btn" id="swapCities" aria-label="Swap origin and destination">
+                    <i class="fa-solid fa-right-left"></i>
+                </button>
+
+                <div class="field">
+                    <label for="toCity"><i class="fa-solid fa-plane-arrival"></i> To</label>
+                    <select id="toCity"></select>
+                </div>
+
+                <div class="field">
+                    <label for="departureDate"><i class="fa-regular fa-calendar"></i> Departure</label>
+                    <input type="date" id="departureDate">
+                </div>
+
+                <div class="field" id="returnField">
+                    <label for="returnDate"><i class="fa-solid fa-calendar-check"></i> Return</label>
+                    <input type="date" id="returnDate">
+                </div>
+
+                <div class="field">
+                    <label for="passengers"><i class="fa-solid fa-users"></i> Passengers</label>
+                    <select id="passengers">
+                        <option value="1">1 Passenger</option>
+                        <option value="2">2 Passengers</option>
+                        <option value="3">3 Passengers</option>
+                        <option value="4">4 Passengers</option>
+                        <option value="5">5 Passengers</option>
+                        <option value="6">6 Passengers</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="travelClass"><i class="fa-solid fa-chair"></i> Class</label>
+                    <select id="travelClass">
+                        <option value="Economy">Economy</option>
+                        <option value="Business">Business</option>
+                        <option value="First Class">First Class</option>
+                    </select>
+                </div>
+
+                <button class="search-btn" id="searchBtn" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Flights
+                </button>
+            </form>
+            <p class="form-error" id="searchError" role="alert" hidden></p>
+        </section>
+
+        <!-- RESULTS -->
+        <section class="results-section" id="results" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow" id="legEyebrow">SELECT OUTBOUND FLIGHT</span>
+                    <h2 id="resultTitle">ជើងហោះហើរដែលមាន</h2>
+                    <p id="resultCount"></p>
+                </div>
+                <label class="sort-box">
+                    <span>Sort by</span>
+                    <select id="sortFlights">
+                        <option value="recommended">Recommended</option>
+                        <option value="price">Lowest price</option>
+                        <option value="duration">Shortest duration</option>
+                        <option value="departure">Earliest departure</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="selected-banner" id="selectedBanner" hidden></div>
+
+            <div class="date-strip" id="dateStrip" aria-label="Nearby dates and lowest fares"></div>
+
+            <div class="results-layout">
+                <aside class="filters" aria-label="Filters">
+                    <h3>Filters</h3>
+
+                    <div class="filter-group">
+                        <h4>Stops</h4>
+                        <label class="check"><input type="checkbox" id="filterNonstop"> Non-stop only</label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Max price <b id="priceLabel"></b></h4>
+                        <input type="range" id="filterPrice" min="0" max="1000" value="1000">
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Airlines</h4>
+                        <div id="airlineFilters"></div>
+                    </div>
+
+                    <button class="secondary-btn full" id="resetFilters" type="button">Reset filters</button>
+                </aside>
+
+                <div>
+                    <div id="flightList" class="flight-list" aria-live="polite"></div>
+
+                    <div id="emptyState" class="empty" hidden>
+                        <i class="fa-solid fa-plane-circle-xmark"></i>
+                        <h3>No flights found</h3>
+                        <p>Try another date or relax your filters.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESTINATIONS -->
+        <section class="destinations" id="destinations">
+            <div class="section-title">
+                <span class="eyebrow">TRAVEL INSPIRATION</span>
+                <h2>Explore Popular Destinations</h2>
+                <p>Fares shown are the lowest economy price from Phnom Penh in the next two weeks.</p>
+            </div>
+            <div class="destination-grid" id="destinationGrid"></div>
+        </section>
+        <div style="padding: 100px;" class="text">
+            <h1 style="margin-bottom: 20px;">About Cambodia Trip</h1>
+            <p>About Cambodia Trip</p>
+            <p>Explore the beauty of Cambodia with Triply Air! From the magnificent temples of Angkor Wat in Siem Reap to the vibrant
+            capital city of Phnom Penh and the beautiful beaches of Sihanoukville, Cambodia offers unforgettable travel experiences.
+            Book your flight easily and comfortably with Triply Air. Enjoy convenient booking, affordable fares, and a smooth travel
+            experience. Whether you're travelling for adventure, relaxation, or business, let us take you to your destination. Book
+            your flight today and discover the wonders of Cambodia!</p>
+        </div>
+        <div style="padding: 100px;" class="text">
+            <h1>Frequently Asked questions</h1>
+            <p style="margin-top: 20px;">1. How can I book a flight with Triply Air?</p>
+            <p style="margin-top: 20px;">2. Can I cancel or change my flight booking?</p>
+        </div>
+        <div style="padding: 100px;" class="text">
+            <h1>Recommended by Trip.com</h1>
+            <p>Recommended Routes With Cambodia Trip</p>
+        </div>
+        <div style="display: flex;gap: 20px;margin-left: 100px;" class="txt">
+            <div class="text">
+                <p>Cheap Cambodia Trip Flight...</p>
+                <p>Cheap Cambodia Trip Flight...</p>
+            </div>
+            <div class="text">
+                <p>Book Cambodia Trip Flight t...</p>
+                <p>Cambodia Trip Flight to Siemreab</p>
+            </div>
+            <div class="text">
+                <p>Book Cambodia Airway Flights</p>
+                <p>Cheap Cambodia Airway Flight</p>
+            </div>
+            <div class="text">
+                <p>Book Cambodia Airway Flights</p>
+                <p>Cheap Cambodia Airway Flight</p>
+            </div>
+            <div class="text">
+                <p style="color: blue;">Book Cambodia Airway Flights</p>
+                <p>Cheap Cambodia Airway Flight</p>
+            </div>
+        </div>
+        <h1 style="margin-left: 100px;margin-top: 20px;margin-bottom: 20px;">Other Popular Airline</h1>
+        <div style="display: flex;gap: 20px;margin-left: 100px;" class="txt">
+            <div class="text">
+                <p>China Eastern Airline</p>
+                <p>Cebu Pacific</p>
+            </div>
+            <div class="text">
+                <p>China Southern Airline</p>
+                <p>Veietjet Air</p>
+            </div>
+            <div class="text">
+                <p>Air China</p>
+                <p>Philippine Airline</p>
+            </div>
+            <div class="text">
+                <p>Thai AirAsia</p>
+                <p>AirAsia Berhad</p>
+            </div>
+            <div class="text">
+                <p style="color: blue;">Cathay Pacific</p>
+                <p>Thai Alway</p>
+            </div>
+        </div>
+
+<section class="download-app">
+
+    <div class="download-container">
+
+        <!-- LEFT CONTENT -->
+        <div class="download-content">
+
+            <span class="download-tag">
+                <i class="fa-solid fa-plane"></i>
+                TRIPLY AIR MOBILE APP
+            </span>
+
+            <h1>Your all-in-one<br>travel app</h1>
+
+            <div class="download-features">
+                <span><i class="fa-solid fa-check"></i> Exclusive Flight Deals</span>
+                <span><i class="fa-solid fa-check"></i> Easy Trip Planning</span>
+            </div>
+
+            <div class="download-info">
+
+                <!-- QR CODE -->
+                <div class="qr-box">
+                    <div id="appQRCode"></div>
+                    <span>SCAN ME</span>
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="download-details">
+
+                    <div class="app-stats">
+                        <div>
+                            <h2>1M+</h2>
+                            <p>Happy Travelers</p>
+                        </div>
+
+                        <div>
+                            <h2>100k</h2>
+                            <p>Daily Downloads</p>
+                        </div>
+
+                        <div>
+                            <h2>4.9★</h2>
+                            <p>User Rating</p>
+                        </div>
+                    </div>
+
+                    <!-- APP BUTTONS -->
+                    <div class="app-buttons">
+
+                        <a href="#" class="store-btn">
+                            <i class="fa-brands fa-apple"></i>
+                            <span>
+                                <small>Download on the</small>
+                                App Store
+                            </span>
+                        </a>
+
+                        <a href="#" class="store-btn">
+                            <i class="fa-brands fa-google-play"></i>
+                            <span>
+                                <small>GET IT ON</small>
+                                Google Play
+                            </span>
+                        </a>
+
+                    </div>
+
+                    <p class="qr-description">
+                        Scan the QR code to explore TRIPLY AIR
+                    </p>
+
+                </div>
+            </div>
+        </div>
+        <!-- RIGHT IMAGE -->
+        <div class="download-image">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85"
+                alt="Beautiful tropical beach destination">
+
+            <div class="image-overlay">
+                <span><i class="fa-solid fa-location-dot"></i> Discover Cambodia & The World</span>
+                <h3>Your Journey,<br>Your Adventure.</h3>
+            </div>
+        </div>
+    </div>
+</section>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triply | Footer</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- FAQ -->
+            <div class="footer-faq">
+
+                <p class="note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <strong>Note:</strong> Prices shown on this page are estimated
+                    lowest prices found in the last 24 hours and include all taxes and fees.
+                </p>
+
+                <details>
+                    <summary>Book with no extra fees</summary>
+                    <p>Book your trip with transparent pricing. No hidden booking fees or unexpected charges.</p>
+                </details>
+
+                <details>
+                    <summary>Real-time pricing updates</summary>
+                    <p>Our booking system provides updated prices and availability to help you plan your journey.</p>
+                </details>
+
+                <details>
+                    <summary>Change & Cancellation Policy</summary>
+                    <p>Cancellation and modification policies depend on the airline, hotel, or travel service provider.
+                    </p>
+                </details>
+
+            </div>
+
+            <!-- MAIN FOOTER -->
+            <div class="footer-main">
+
+                <!-- Contact -->
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <a href="#">Customer Support</a>
+                    <a href="#">Service Guarantee</a>
+                    <a href="#">More Service Info</a>
+
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- About -->
+                <div class="footer-column">
+                    <h3>About</h3>
+                    <a href="#">About Triply</a>
+                    <a href="#">News</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Statement</a>
+                    <a href="#">Accessibility Statement</a>
+                    <a href="#">About Triply Group</a>
+                </div>
+
+                <!-- Services -->
+                <div class="footer-column">
+                    <h3>Other Services</h3>
+                    <a href="#">Investor Relations</a>
+                    <a href="#">Triply Rewards</a>
+                    <a href="#">Affiliate Program</a>
+                    <a href="#">List Your Property</a>
+                    <a href="#">All Hotels</a>
+                    <a href="#">Become a Supplier</a>
+                    <a href="#">Security</a>
+                </div>
+
+                <!-- Payment -->
+                <div class="footer-column payment-column">
+
+                    <p class="small-title">Payment Methods</p>
+
+                    <div class="payment-grid">
+                        <span><i class="fa-brands fa-cc-visa"></i></span>
+                        <span><i class="fa-brands fa-cc-mastercard"></i></span>
+                        <span><i class="fa-brands fa-cc-amex"></i></span>
+                        <span><i class="fa-brands fa-cc-paypal"></i></span>
+                        <span><i class="fa-brands fa-apple-pay"></i></span>
+                        <span><i class="fa-brands fa-google-pay"></i></span>
+                        <span><i class="fa-brands fa-cc-discover"></i></span>
+                        <span><i class="fa-solid fa-credit-card"></i></span>
+                    </div>
+
+                    <p class="small-title partner-title">Our Partners</p>
+
+                    <div class="partners">
+                        <span class="google">Google</span>
+                        <span class="tripadvisor">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Tripadvisor
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- AWARDS -->
+            <div class="footer-awards">
+
+                <div class="award">
+                    <i class="fa-solid fa-award"></i>
+                    <div>
+                        <strong>iF DESIGN AWARD</strong>
+                        <small>Design Award 2026</small>
+                    </div>
+                </div>
+
+                <div class="award">
+                    <i class="fa-solid fa-trophy"></i>
+                    <div>
+                        <strong>GOOD DESIGN</strong>
+                        <small>AWARD 2024</small>
+                    </div>
+                </div>
+
+                <div class="award">
+                    <i class="fa-solid fa-medal"></i>
+                    <div>
+                        <strong>CONTACT CENTER</strong>
+                        <small>of the year 2025</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- COPYRIGHT -->
+            <div class="footer-bottom">
+                <p>Copyright © 2026 Triply Travel. All rights reserved.</p>
+                <p>Site Operator: Triply Travel Company.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
+
+<!-- QR CODE LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+    const qrContainer = document.getElementById("appQRCode");
+
+    if (qrContainer && typeof QRCode !== "undefined") {
+        new QRCode(qrContainer, {
+            text: "https://example.com",
+            width: 150,
+            height: 150,
+            colorDark: "#080d18",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    }
+</script>
+
+    <script src="./script.js"></script>
+</body>
+</html>
